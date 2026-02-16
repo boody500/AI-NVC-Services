@@ -33,7 +33,7 @@ import datetime
 #tts_client = Client("MohamedRashad/Multilingual-TTS")
 hf_token = os.getenv("hf_token")
 wav2lip_client = Client("pragnakalp/Wav2lip-ZeroGPU",token=hf_token)
-x
+
 
 def load_models():
     global tokenizer, model, whisper, ara_tokenizer, ara_model
