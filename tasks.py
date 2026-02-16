@@ -122,11 +122,16 @@ def lip_sync(self,pic, summary, voice_name,audio_path):
 
     self.update_state(state="PROGRESS")
 
-    result = wav2lip_client.predict(
-        input_image=file(pic),
-        input_audio=file(audio_path),
-        api_name="/run_infrence"
-    )
+    try:
+        result = wav2lip_client.predict(
+            input_image=file(pic),
+            input_audio=file(audio_path),
+            api_name="/run_infrence"
+        )
+    except Exception as e:
+        print(f"Error processing audio {audio_path}: {e}")
+        return {"url":"","id":"","thumbnail":"","duration":0}
+
 
     print("Video output URL:", result)
     video_path = result["video"]
