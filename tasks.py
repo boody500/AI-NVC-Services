@@ -131,7 +131,7 @@ def lip_sync(self,pic, summary, voice_name,audio_path):
     except Exception as e:
         print(f"Error processing audio {audio_path}: {e}")
         return {"url":"","id":"","thumbnail":"","duration":0}
-
+    
 
     print("Video output URL:", result)
     video_path = result["video"]

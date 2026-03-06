@@ -1,16 +1,8 @@
 1
-00:00:00,050 --> 00:00:04,700
-The next wave of CNN research focuses on efficiency and hybridization.
+00:00:00,050 --> 00:00:09,037
+Data augmentation creates new training samples through rotations, flips, brightness shifts, and zooms, helping balance classes and prevent over‑fitting.
 
 2
-00:00:04,700 --> 00:00:08,612
-Neural Architecture Search automates design of optimal networks.
-
-3
-00:00:08,612 --> 00:00:13,775
-Combining CNNs with transformers brings global context to local feature extraction.
-
-4
-00:00:13,775 --> 00:00:22,137
-Edge‑optimized CNNs enable real‑time inference on smartphones and IoT devices, expanding AI to the farthest corners of our lives.
+00:00:09,037 --> 00:00:15,875
+Remember: augment only the training set after splitting data into training, validation, and test subsets.
 
