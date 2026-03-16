@@ -1,8 +1,24 @@
 1
-00:00:00,050 --> 00:00:09,037
-Data augmentation creates new training samples through rotations, flips, brightness shifts, and zooms, helping balance classes and prevent over‑fitting.
+00:00:00,050 --> 00:00:04,750
+Dropout is a simple yet powerful regularization technique used in AlexNet.
 
 2
-00:00:09,037 --> 00:00:15,875
-Remember: augment only the training set after splitting data into training, validation, and test subsets.
+00:00:04,750 --> 00:00:11,037
+During training each hidden neuron is randomly set to zero with a probability, typically 0.5.
+
+3
+00:00:11,037 --> 00:00:16,375
+Those dropped neurons do not participate in the forward pass and are ignored during back‑propagation.
+
+4
+00:00:16,375 --> 00:00:20,650
+Every input sees a different thinned network, all sharing the same weights.
+
+5
+00:00:20,650 --> 00:00:29,187
+At test time all neurons are active, but their outputs are scaled by 0.5, which approximates the geometric mean of millions of dropout networks.
+
+6
+00:00:29,187 --> 00:00:37,675
+AlexNet applied dropout to its first two fully‑connected layers, cutting over‑fitting and roughly doubling the number of training iterations needed to converge.
 
