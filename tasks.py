@@ -23,9 +23,9 @@ celery.conf.update(
 
 # ===== Timeout Wrapper =====
 @timeout(700, use_signals=False)  # 700 seconds per video (thread-based timeout)
-def safe_best_video_clip(video_id, prompt, headings, access_token):
+def safe_best_video_clip(video_id, prompt, headings, access_token,merge):
     """Run best_video_clip safely with a per-video timeout."""
-    return best_video_clip(video_id, prompt, headings, access_token)
+    return best_video_clip(video_id, prompt, headings, access_token,merge)
 
 
 
@@ -33,7 +33,7 @@ def safe_best_video_clip(video_id, prompt, headings, access_token):
 
 
 @celery.task(bind=True)
-def run_video_prediction(self, video_ids, prompt, headings, access_token):
+def run_video_prediction(self, video_ids, prompt, headings, access_token,merge):
     """Background job for heavy video prediction"""
     ensure_models_loaded()
 
@@ -47,7 +47,7 @@ def run_video_prediction(self, video_ids, prompt, headings, access_token):
             try:  
                 print(f"Processing video: {video_id}")
                 self.update_state(state="PROGRESS", meta={"step": idx + 1, "total": len(video_ids)})
-                result = safe_best_video_clip(video_id, prompt, headings, access_token)
+                result = safe_best_video_clip(video_id, prompt, headings, access_token,merge)
                 results.append({"video_id": video_id, "match_result": result})
             
             except TimeoutError:
